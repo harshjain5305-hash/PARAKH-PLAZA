@@ -62,7 +62,35 @@ Production-ready bilingual (English & Marathi) electronics, home appliances, and
    npm run build
    ```
 
-## Vercel Deployment
+## Cloudflare Deployment (Recommended)
+
+This project is pre-configured for **Cloudflare Workers (Static Assets)** via [wrangler.jsonc](wrangler.jsonc) with `"not_found_handling": "single-page-application"` so all client-side routes (`/products/:slug`, `/categories/:slug`, `/admin/*`) work on reload.
+
+### Option A: Deploy from Git via Cloudflare Dashboard
+
+1. Push this repository to GitHub or GitLab.
+2. In **Cloudflare Dashboard → Workers & Pages → Create → Import a repository**, select your repo.
+3. Configure the build:
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy`
+4. Under **Settings → Build → Variables and secrets**, add:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+5. Click **Save and Deploy**.
+
+### Option B: Deploy from Local CLI
+
+1. Ensure `.env` has your `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+2. Build and deploy with Wrangler:
+   ```bash
+   npm run build
+   npx wrangler login
+   npx wrangler deploy
+   ```
+
+*(If deploying to classic **Cloudflare Pages** instead of Workers Static Assets, use build command `npm run build`, build output directory `dist`, remove `wrangler.jsonc`, and add the same `VITE_*` environment variables.)*
+
+## Vercel Deployment (Alternative)
 
 1. Push this repository to GitHub/GitLab/Bitbucket.
 2. Import the project in **Vercel** (Framework Preset: **Vite**).
